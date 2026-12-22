@@ -20,9 +20,9 @@ architecture arch of ps2rx is
    signal b_reg, b_next           : std_logic_vector(10 downto 0);
    signal n_reg, n_next           : unsigned(3 downto 0);
    signal fall_edge               : std_logic;
-   signal t_reg, t_next           : unsigned(17 downto 0); -- timeout ~2,6 ms
+   signal t_reg, t_next           : unsigned(17 downto 0); -- timeout ~2.6 ms
 begin
-   -- filtro e borda de descida do ps2c
+   -- ps2c filter and falling edge
    process(clk, reset)
    begin
       if reset = '1' then

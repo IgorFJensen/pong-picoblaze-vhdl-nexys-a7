@@ -1,7 +1,7 @@
-; Pong 2 jogadores - controle das raquetes e placar
+; Two-player Pong - paddle control and score
 
-constant KB_SPEED, 03      ;velocidade raquete teclado
-constant MAX_STEP, 06      ;velocidade max. raquete acel.
+constant KB_SPEED, 03      ;keyboard paddle speed
+constant MAX_STEP, 06      ;max accelerometer paddle speed
 constant CODE_A, 1C
 constant CODE_D, 23
 
@@ -11,13 +11,13 @@ namereg s2, tmp
 namereg sa, key_a
 namereg sb, key_d
 
-; portas de entrada
+; input ports
 constant kb_status_port, 00
 constant kb_code_port, 01
 constant accel_port, 02
 constant score1_port, 03
 constant score2_port, 04
-; portas de saida
+; output ports
 constant vleft_port, 00
 constant vright_port, 01
 constant sseg0_port, 02
@@ -85,7 +85,7 @@ rs_out:
    output data, vright_port
    return
 
-; divide por 8 e limita em MAX_STEP
+; divide by 8 and clamp to MAX_STEP
 scale:
    sr0 data
    sr0 data

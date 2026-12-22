@@ -1,4 +1,4 @@
--- Texto: placar, logo, regras e game over
+-- Text: score, logo, rules and game over
 library ieee;
 use ieee.std_logic_1164.ALL;
 use ieee.numeric_std.ALL;

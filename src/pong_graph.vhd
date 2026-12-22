@@ -1,4 +1,4 @@
--- Listing 13.7 adaptado: duas raquetes e bola
+-- Listing 13.7 adapted: two paddles and ball
 library ieee;
 use ieee.std_logic_1164.all;
 use ieee.numeric_std.all;

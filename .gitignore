@@ -4,5 +4,5 @@ vivado/
 *.log
 *.str
 .Xil/
-# PicoBlaze (licenca Xilinx, baixar separado)
+# PicoBlaze (Xilinx license, download separately)
 src/kcpsm6.vhd

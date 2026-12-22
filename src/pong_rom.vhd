@@ -1,4 +1,4 @@
--- Memoria de programa do PicoBlaze (pong_ctrl.psm)
+-- PicoBlaze program memory (pong_ctrl.psm)
 library ieee;
 use ieee.std_logic_1164.all;
 use ieee.numeric_std.all;

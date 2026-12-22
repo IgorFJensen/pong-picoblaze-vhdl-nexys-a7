@@ -1,4 +1,4 @@
--- Le os eixos X e Y do ADXL362 (8 bits, com sinal)
+-- Reads the ADXL362 X and Y axes (8-bit, signed)
 library ieee;
 use ieee.std_logic_1164.all;
 use ieee.numeric_std.all;

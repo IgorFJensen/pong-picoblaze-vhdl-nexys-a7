@@ -1,4 +1,4 @@
--- Pong 2 jogadores: teclado (P1) x acelerometro (P2) com PicoBlaze
+-- Two-player Pong: keyboard (P1) vs. accelerometer (P2) with PicoBlaze
 library ieee;
 use ieee.std_logic_1164.all;
 use ieee.numeric_std.all;
@@ -20,7 +20,7 @@ end pong_top;
 architecture arch of pong_top is
    constant ACCEL_USE_X : boolean := false;
    constant ACCEL_INVERT: boolean := false;
-   constant WIN_MINUS_1 : std_logic_vector(3 downto 0) := "1001"; -- 10 pontos
+   constant WIN_MINUS_1 : std_logic_vector(3 downto 0) := "1001"; -- 10 points
 
    type state_type is (newgame, play, newball, over);
    signal video_on, pixel_tick: std_logic;
@@ -105,7 +105,7 @@ begin
                 std_logic_vector(-signed(accel_sel));
    led <= "000" & accel_sel;
 
-   -- display 7 segmentos
+   -- 7-segment display
    in3 <= ds3_reg(7) & ds3_reg(0) & ds3_reg(1) & ds3_reg(2) &
           ds3_reg(3) & ds3_reg(4) & ds3_reg(5) & ds3_reg(6);
    in2 <= ds2_reg(7) & ds2_reg(0) & ds2_reg(1) & ds2_reg(2) &
@@ -152,7 +152,7 @@ begin
    kcpsm6_reset <= reset or rdl;
    interrupt <= '0';
 
-   -- saidas: 00 vel. esq, 01 vel. dir, 02-05 display
+   -- outputs: 00 left speed, 01 right speed, 02-05 display
    process(clk, reset)
    begin
       if reset='1' then
@@ -177,7 +177,7 @@ begin
       end if;
    end process;
 
-   -- entradas: 00 status teclado, 01 codigo, 02 acel, 03/04 placar
+   -- inputs: 00 keyboard status, 01 key code, 02 accel, 03/04 score
    process(clk, reset)
    begin
       if reset='1' then
@@ -205,7 +205,7 @@ begin
       end case;
    end process;
 
-   -- FSM do jogo
+   -- game FSM
    process (clk,reset)
    begin
       if reset='1' then

@@ -1,4 +1,4 @@
--- Teclado PS2: junta os prefixos E0/F0 com o codigo da tecla
+-- PS2 keyboard: joins the E0/F0 prefixes with the key code
 library ieee;
 use ieee.std_logic_1164.all;
 use ieee.numeric_std.all;
