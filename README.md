@@ -1,19 +1,19 @@
-# Pong com PicoBlaze em VHDL (Nexys A7)
+# PicoBlaze Pong in VHDL (Nexys A7)
 
-Pong para 2 jogadores na FPGA Nexys A7-100T, com imagem na saída VGA.
+Two-player Pong on the Nexys A7-100T FPGA board, with VGA output.
 
-- **Jogador 1:** teclado USB (A sobe, D desce)
-- **Jogador 2:** acelerômetro da placa (inclinar a placa)
-- **PicoBlaze (KCPSM6):** lê o teclado e o acelerômetro, calcula a velocidade das raquetes e mostra o placar no display de 7 segmentos
-- Vence quem fizer 10 pontos. `btn(0)` ou `btn(1)` inicia a partida.
+- **Player 1:** USB keyboard (A up, D down)
+- **Player 2:** on-board accelerometer (tilt the board)
+- **PicoBlaze (KCPSM6):** reads the keyboard and the accelerometer, computes the paddle speeds and shows the score on the 7-segment display
+- First to 10 points wins. `btn(0)` or `btn(1)` starts a game.
 
-## Arquivos
-- `src/`: código VHDL e programa do PicoBlaze (`pong_ctrl.psm`, já montado em `pong_rom.vhd`)
-- `constrs/`: pinos da Nexys A7
+## Files
+- `src/`: VHDL sources and the PicoBlaze program (`pong_ctrl.psm`, already assembled into `pong_rom.vhd`)
+- `constrs/`: Nexys A7 pin constraints
 
-## Como usar
-1. Baixe o PicoBlaze (KCPSM6) no site da AMD/Xilinx e copie o `kcpsm6.vhd` para `src/`. Ele não está no repositório por causa da licença.
-2. No Vivado, crie um projeto para `xc7a100tcsg324-1`, adicione os `.vhd` de `src/` e o `.xdc` de `constrs/`. O top é `pong_top`.
-3. Gere o bitstream e grave na placa.
+## How to build
+1. Download PicoBlaze (KCPSM6) from AMD/Xilinx and copy `kcpsm6.vhd` into `src/`. It is not included here because of its license.
+2. In Vivado, create a project for `xc7a100tcsg324-1` and add the `.vhd` files from `src/` and the `.xdc` from `constrs/`. The top module is `pong_top`.
+3. Generate the bitstream and program the board.
 
-Baseado nos exemplos do livro *FPGA Prototyping by VHDL Examples* (Pong P. Chu).
+Based on the examples from *FPGA Prototyping by VHDL Examples* (Pong P. Chu).
