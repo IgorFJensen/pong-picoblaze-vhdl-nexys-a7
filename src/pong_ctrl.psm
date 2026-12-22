@@ -1,0 +1,204 @@
+; Pong 2 jogadores - controle das raquetes e placar
+
+constant KB_SPEED, 03      ;velocidade raquete teclado
+constant MAX_STEP, 06      ;velocidade max. raquete acel.
+constant CODE_A, 1C
+constant CODE_D, 23
+
+namereg s0, data
+namereg s1, code
+namereg s2, tmp
+namereg sa, key_a
+namereg sb, key_d
+
+; portas de entrada
+constant kb_status_port, 00
+constant kb_code_port, 01
+constant accel_port, 02
+constant score1_port, 03
+constant score2_port, 04
+; portas de saida
+constant vleft_port, 00
+constant vright_port, 01
+constant sseg0_port, 02
+constant sseg1_port, 03
+constant sseg2_port, 04
+constant sseg3_port, 05
+
+   load key_a, 00
+   load key_d, 00
+forever:
+   call proc_kb
+   call left_speed
+   call right_speed
+   call disp_score
+   jump forever
+
+proc_kb:
+   input data, kb_status_port
+   test data, 01
+   return z
+   input code, kb_code_port
+   test data, 04
+   return nz
+   load tmp, 00
+   test data, 02
+   jump z, kb_check_a
+   load tmp, 01
+kb_check_a:
+   compare code, CODE_A
+   jump nz, kb_check_d
+   load key_a, tmp
+   return
+kb_check_d:
+   compare code, CODE_D
+   return nz
+   load key_d, tmp
+   return
+
+left_speed:
+   load data, 00
+   test key_a, 01
+   jump z, ls_check_d
+   sub data, KB_SPEED
+ls_check_d:
+   test key_d, 01
+   jump z, ls_out
+   add data, KB_SPEED
+ls_out:
+   output data, vleft_port
+   return
+
+right_speed:
+   input data, accel_port
+   test data, 80
+   jump nz, rs_neg
+   call scale
+   jump rs_out
+rs_neg:
+   xor data, FF
+   add data, 01
+   call scale
+   xor data, FF
+   add data, 01
+rs_out:
+   output data, vright_port
+   return
+
+; divide por 8 e limita em MAX_STEP
+scale:
+   sr0 data
+   sr0 data
+   sr0 data
+   compare data, MAX_STEP
+   return c
+   load data, MAX_STEP
+   return
+
+disp_score:
+   input tmp, score2_port
+   load data, tmp
+   and data, 0F
+   call hex_to_led
+   output data, sseg0_port
+   load data, tmp
+   sr0 data
+   sr0 data
+   sr0 data
+   sr0 data
+   call hex_to_led
+   output data, sseg1_port
+   input tmp, score1_port
+   load data, tmp
+   and data, 0F
+   call hex_to_led
+   and data, 7F
+   output data, sseg2_port
+   load data, tmp
+   sr0 data
+   sr0 data
+   sr0 data
+   sr0 data
+   call hex_to_led
+   output data, sseg3_port
+   return
+
+hex_to_led:
+   compare data, 00
+   jump nz, comp_hex_1
+   load data, 81          ;7seg pattern 0
+   jump hex_done
+comp_hex_1:
+   compare data, 01
+   jump nz, comp_hex_2
+   load data, CF          ;7seg pattern 1
+   jump hex_done
+comp_hex_2:
+   compare data, 02
+   jump nz, comp_hex_3
+   load data, 92          ;7seg pattern 2
+   jump hex_done
+comp_hex_3:
+   compare data, 03
+   jump nz, comp_hex_4
+   load data, 86          ;7seg pattern 3
+   jump hex_done
+comp_hex_4:
+   compare data, 04
+   jump nz, comp_hex_5
+   load data, CC          ;7seg pattern 4
+   jump hex_done
+comp_hex_5:
+   compare data, 05
+   jump nz, comp_hex_6
+   load data, A4          ;7seg pattern 5
+   jump hex_done
+comp_hex_6:
+   compare data, 06
+   jump nz, comp_hex_7
+   load data, A0          ;7seg pattern 6
+   jump hex_done
+comp_hex_7:
+   compare data, 07
+   jump nz, comp_hex_8
+   load data, 8F          ;7seg pattern 7
+   jump hex_done
+comp_hex_8:
+   compare data, 08
+   jump nz, comp_hex_9
+   load data, 80          ;7seg pattern 8
+   jump hex_done
+comp_hex_9:
+   compare data, 09
+   jump nz, comp_hex_a
+   load data, 84          ;7seg pattern 9
+   jump hex_done
+comp_hex_a:
+   compare data, 0A
+   jump nz, comp_hex_b
+   load data, 88          ;7seg pattern a
+   jump hex_done
+comp_hex_b:
+   compare data, 0B
+   jump nz, comp_hex_c
+   load data, E0          ;7seg pattern b
+   jump hex_done
+comp_hex_c:
+   compare data, 0C
+   jump nz, comp_hex_d
+   load data, B1          ;7seg pattern C
+   jump hex_done
+comp_hex_d:
+   compare data, 0D
+   jump nz, comp_hex_e
+   load data, C2          ;7seg pattern d
+   jump hex_done
+comp_hex_e:
+   compare data, 0E
+   jump nz, comp_hex_f
+   load data, B0          ;7seg pattern E
+   jump hex_done
+comp_hex_f:
+   load data, B8          ;7seg pattern f
+hex_done:
+   return

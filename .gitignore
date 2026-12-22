@@ -1,0 +1,8 @@
+# Vivado
+vivado/
+*.jou
+*.log
+*.str
+.Xil/
+# PicoBlaze (licenca Xilinx, baixar separado)
+src/kcpsm6.vhd
